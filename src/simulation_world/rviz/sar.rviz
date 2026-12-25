@@ -1,0 +1,18 @@
+Visualization Manager:
+  Global Options: {Fixed Frame: world, Background Color: 48; 48; 48, Frame Rate: 20}
+  Displays:
+    - {Class: rviz_default_plugins/Grid, Name: Grid, Enabled: true, Cell Size: 10, Plane Cell Count: 30}
+    - {Class: rviz_default_plugins/TF, Name: TF, Enabled: true, Marker Scale: 10}
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Mission
+      Enabled: true
+      Topic: {Value: /mission/markers, Durability Policy: Transient Local}
+    - Class: rviz_default_plugins/Path
+      Name: Route drone_01
+      Enabled: true
+      Topic: {Value: /friendly/drone_01/plan, Durability Policy: Transient Local}
+  Views:
+    Current: {Class: rviz_default_plugins/Orbit, Distance: 280, Pitch: 0.7, Yaw: 3.9}
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+Window Geometry: {Width: 1200, Height: 800}

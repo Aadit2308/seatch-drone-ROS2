@@ -1,0 +1,6 @@
+string[] drones              # empty = every available drone
+geometry_msgs/Point target   # z = height above ground, 0 = default
+bool land
+---
+bool success
+string message

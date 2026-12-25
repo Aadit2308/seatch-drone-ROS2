@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>drone_simulation</name>
+  <version>1.0.0</version>
+  <description>Gazebo plugin with the abstract six-degree-of-freedom motion model</description>
+  <maintainer email="user@example.com">Aadit</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2_ros</depend>
+  <depend>swarm_interfaces</depend>
+  <depend>eigen</depend>
+  <depend>gz_sim_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

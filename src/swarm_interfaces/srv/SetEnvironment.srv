@@ -1,0 +1,6 @@
+string weather               # clear windy rain fog storm auto, empty = keep
+string difficulty            # easy normal hard, empty = keep
+int32 seed                   # -1 = keep
+---
+bool success
+string message

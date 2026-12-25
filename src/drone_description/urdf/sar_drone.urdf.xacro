@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- Same dimensions as models/sar_drone/model.sdf. Used by RViz2 / robot_state_publisher. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="sar_drone">
+  <xacro:arg name="prefix" default=""/>
+  <xacro:property name="p" value="$(arg prefix)"/>
+  <material name="orange"><color rgba="0.95 0.42 0.08 1"/></material>
+  <material name="dark"><color rgba="0.15 0.16 0.18 1"/></material>
+  <material name="grey"><color rgba="0.75 0.78 0.8 0.8"/></material>
+  <link name="${p}base_link">
+    <inertial><mass value="2.0"/><inertia ixx="0.05" iyy="0.05" izz="0.08" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><box size="0.42 0.26 0.12"/></geometry><material name="orange"/></visual>
+    <collision><geometry><cylinder radius="0.5" length="0.24"/></geometry></collision>
+  </link>
+  <xacro:macro name="rotor" params="n x y">
+    <link name="${p}rotor_${n}">
+      <visual><geometry><cylinder radius="0.24" length="0.012"/></geometry><material name="grey"/></visual>
+    </link>
+    <joint name="${p}rotor_${n}_joint" type="fixed">
+      <parent link="${p}base_link"/><child link="${p}rotor_${n}"/><origin xyz="${x} ${y} 0.07"/>
+    </joint>
+  </xacro:macro>
+  <xacro:rotor n="0" x="0.35" y="0.35"/><xacro:rotor n="1" x="0.35" y="-0.35"/>
+  <xacro:rotor n="2" x="-0.35" y="0.35"/><xacro:rotor n="3" x="-0.35" y="-0.35"/>
+  <link name="${p}camera"><visual><geometry><sphere radius="0.07"/></geometry><material name="dark"/></visual></link>
+  <joint name="${p}camera_joint" type="fixed">
+    <parent link="${p}base_link"/><child link="${p}camera"/><origin xyz="0.2 0 -0.05"/>
+  </joint>
+</robot>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mountain rescue: drone fleet</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D map"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header>
+  <div class="state"><b id="state">Connecting</b><span id="clock">0:00</span></div>
+  <div class="seg" role="radiogroup" aria-label="Mission type">
+    <button data-mode="search" aria-pressed="true">Search and rescue</button><button data-mode="manual" aria-pressed="false">My destinations</button>
+  </div>
+  <button id="go" class="primary">Start</button>
+  <button id="home">Return home</button>
+  <button id="reset">Reset</button>
+</header>
+
+<aside id="fleet">
+  <div class="counts" id="counts"></div>
+  <div class="row head"><h2>Fleet</h2><span class="grow"></span>
+    <button id="all" class="small">Select all</button><button id="add" class="small" title="Add a drone">Add</button></div>
+  <ul id="list"></ul>
+  <div class="order">
+    <p id="hint"></p>
+    <div class="row"><button id="aim" class="primary grow">Set destination</button>
+      <label class="check"><input type="checkbox" id="land"> Land there</label></div>
+  </div>
+</aside>
+
+<aside id="info">
+  <section id="progress"></section>
+  <section>
+    <h2>Conditions</h2>
+    <div class="pair"><label for="weather">Weather</label><select id="weather"><option value="auto">Changing</option><option>clear</option><option>windy</option><option>rain</option><option>fog</option><option>storm</option></select></div>
+    <div class="pair"><label for="difficulty">Difficulty</label><select id="difficulty"><option>easy</option><option>normal</option><option>hard</option></select></div>
+    <div class="pair"><label for="seed">Scenario number</label><input id="seed" type="number" min="0" max="99999" value="1"></div>
+    <dl id="air"></dl>
+  </section>
+  <section>
+    <h2>View</h2>
+    <div class="seg wide" id="cams"><button data-cam="free" aria-pressed="true">Free</button><button data-cam="top" aria-pressed="false">Top</button><button data-cam="follow" aria-pressed="false">Follow</button></div>
+    <div class="pair"><label for="quality">Quality</label><select id="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
+    <label class="check"><input type="checkbox" id="trails" checked> Trails</label>
+    <label class="check"><input type="checkbox" id="routes" checked> Planned routes</label>
+    <label class="check"><input type="checkbox" id="cells"> Search grid</label>
+  </section>
+  <section><h2>Performance</h2><dl id="perf"></dl></section>
+</aside>
+
+<div id="log" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

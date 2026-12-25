@@ -1,0 +1,5 @@
+string command               # start pause resume reset return_home
+string mode                  # search or manual (used by start)
+---
+bool success
+string message

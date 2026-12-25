@@ -1,0 +1,6 @@
+string action                # set_count add remove fault
+int32 count
+string drone
+---
+bool success
+string message

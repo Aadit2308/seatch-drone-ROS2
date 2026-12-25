@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.16)
+project(drone_simulation)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(swarm_interfaces REQUIRED)
+find_package(Eigen3 REQUIRED)
+# ROS 2 Jazzy ships Gazebo Harmonic through these vendor packages
+find_package(gz_sim_vendor QUIET)
+find_package(gz_plugin_vendor QUIET)
+find_package(gz-sim8 REQUIRED)
+find_package(gz-plugin2 REQUIRED COMPONENTS register)
+
+add_library(motion_model STATIC src/motion_model.cpp)
+set_target_properties(motion_model PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(motion_model PUBLIC include)
+target_link_libraries(motion_model PUBLIC Eigen3::Eigen)
+
+add_library(DroneMotionSystem SHARED src/drone_motion_system.cpp)
+target_link_libraries(DroneMotionSystem motion_model gz-sim8::gz-sim8 gz-plugin2::register
+  rclcpp::rclcpp tf2_ros::tf2_ros ${geometry_msgs_TARGETS} ${nav_msgs_TARGETS} ${std_msgs_TARGETS}
+  ${std_srvs_TARGETS} ${swarm_interfaces_TARGETS})
+install(TARGETS DroneMotionSystem DESTINATION lib/${PROJECT_NAME})
+
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_motion_model test/test_motion_model.cpp)
+  target_link_libraries(test_motion_model motion_model)
+endif()
+ament_package()

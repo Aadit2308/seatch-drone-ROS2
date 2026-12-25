@@ -1,0 +1,9 @@
+string drone
+geometry_msgs/Point target
+bool land
+---
+bool success
+string message
+---
+float32 remaining
+string state
